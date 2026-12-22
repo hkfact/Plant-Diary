@@ -94,6 +94,13 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
 
+  // Warning displayed when a plant doesn't needs watering
+  doesNotNeedWater: {
+    fontSize: 14,
+    color: "#087b14", // Green to indicate it's doing well
+    fontWeight: "bold",
+  },
+
   // Text that will eventually open the plant details screen
   viewDetails: {
     color: "#39734D",

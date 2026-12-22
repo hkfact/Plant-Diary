@@ -1,12 +1,6 @@
+import { Plant } from "@/types/types";
 import { Text, View } from "react-native";
 import styles from "../styles/home";
-
-type Plant = {
-  name: string;
-  location: string;
-  wateringFrequency: number;
-  lastWatered: Date;
-};
 
 function needsWater(date: Date, frequency: number): boolean {
   const today = new Date();
@@ -40,12 +34,11 @@ export default function PlantCard({
         <Text style={styles.plantPlace}>📍 {location}</Text>
 
         {/* PLACEHOLDER: Watering status */}
-        <Text style={styles.needsWater}>
-          💧{" "}
-          {needsWater(lastWatered, wateringFrequency)
-            ? "needs water"
-            : "doesn't need water"}
-        </Text>
+        {needsWater(lastWatered, wateringFrequency) ? (
+          <Text style={styles.needsWater}>💧 ? "needs water"</Text>
+        ) : (
+          <Text style={styles.doesNotNeedWater}>💧 doesn't need water</Text>
+        )}
 
         {/* TODO: Navigate to plant/[id].tsx */}
         <Text style={styles.viewDetails}>View details →</Text>
