@@ -1,5 +1,6 @@
 import { Plant } from "@/types/types";
-import { Text, View } from "react-native";
+import { Link } from "expo-router";
+import { Pressable, Text, View } from "react-native";
 import styles from "../styles/home";
 
 function needsWater(date: Date, frequency: number): boolean {
@@ -15,6 +16,7 @@ function needsWater(date: Date, frequency: number): boolean {
 }
 
 export default function PlantCard({
+  id,
   name,
   location,
   wateringFrequency,
@@ -27,21 +29,25 @@ export default function PlantCard({
         <Text style={styles.photoText}>🌿</Text>
       </View>
 
-      {/* PLACEHOLDER: Plant information */}
+      {/* Plant information */}
       <View style={styles.plantInfo}>
         <Text style={styles.plantName}>{name}</Text>
 
         <Text style={styles.plantPlace}>📍 {location}</Text>
 
-        {/* PLACEHOLDER: Watering status */}
+        {/* Watering status */}
         {needsWater(lastWatered, wateringFrequency) ? (
-          <Text style={styles.needsWater}>💧 ? "needs water"</Text>
+          <Text style={styles.needsWater}>💧 needs water</Text>
         ) : (
           <Text style={styles.doesNotNeedWater}>💧 doesn't need water</Text>
         )}
 
-        {/* TODO: Navigate to plant/[id].tsx */}
-        <Text style={styles.viewDetails}>View details →</Text>
+        {/* TODO: Navigate to details/[id].tsx */}
+        <Link href={{ pathname: "/details/[id]", params: { id: id } }} asChild>
+          <Pressable>
+            <Text style={styles.viewDetails}>View details →</Text>
+          </Pressable>
+        </Link>
       </View>
     </View>
   );
