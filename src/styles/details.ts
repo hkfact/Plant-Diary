@@ -161,6 +161,21 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "bold",
   },
+
+  deleteButton: {
+    alignItems: "center",
+    marginTop: 12,
+    paddingVertical: 14,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: "#B42318",
+  },
+
+  deleteButtonText: {
+    color: "#B42318",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
 });
 
 export default styles;

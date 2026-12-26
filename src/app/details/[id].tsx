@@ -1,8 +1,7 @@
-import { Link, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Link, router, useLocalSearchParams } from "expo-router";
+import { Alert, Pressable, ScrollView, Text, View } from "react-native";
 
-import { getPlantById, updatePlantLastWatered } from "@/data/plants";
+import { usePlants } from "@/context/PlantsContext";
 import styles from "@/styles/details";
 
 function needsWater(date: Date, frequency: number): boolean {
@@ -26,9 +25,17 @@ function needsWater(date: Date, frequency: number): boolean {
 
 export default function DetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const initialPlant = getPlantById(id);
+  const plantId = Number(id);
+  const { plants, loaded, updatePlant, removePlant } = usePlants();
+  const plant = plants.find((item) => item.id === plantId);
 
-  const [plant, setPlant] = useState(initialPlant);
+  if (!loaded) {
+    return (
+      <View style={styles.container}>
+        <Text>Loading plant...</Text>
+      </View>
+    );
+  }
 
   if (!plant) {
     return (
@@ -62,12 +69,29 @@ export default function DetailsScreen() {
 
     const now = new Date();
 
-    updatePlantLastWatered(plant.id, now);
+    updatePlant(plant.id, { lastWatered: now });
+  }
 
-    setPlant({
-      ...plant,
-      lastWatered: now,
-    });
+  function confirmDeletePlant() {
+    if (!plant) return;
+
+    const plantIdToDelete = plant.id;
+    const plantName = plant.name;
+    Alert.alert(
+      "Delete plant?",
+      `Are you sure you want to delete ${plantName}? This can't be undone.`,
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Delete",
+          style: "destructive",
+          onPress: () => {
+            removePlant(plantIdToDelete);
+            router.replace("/");
+          },
+        },
+      ],
+    );
   }
 
   return (
@@ -140,6 +164,15 @@ export default function DetailsScreen() {
           accessibilityLabel={`Mark ${plant.name} as watered`}
         >
           <Text style={styles.waterButtonText}>💧 Mark as watered</Text>
+        </Pressable>
+
+        <Pressable
+          style={styles.deleteButton}
+          onPress={confirmDeletePlant}
+          accessibilityRole="button"
+          accessibilityLabel={`Delete ${plant.name}`}
+        >
+          <Text style={styles.deleteButtonText}>Delete plant</Text>
         </Pressable>
       </View>
     </ScrollView>

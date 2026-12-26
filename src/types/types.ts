@@ -4,4 +4,5 @@ export type Plant = {
   location: string;
   wateringFrequency: number;
   lastWatered: Date;
+  photoUri?: string; // Optional property for the photo URI
 };

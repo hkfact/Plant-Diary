@@ -1,11 +1,14 @@
-import { Button, ScrollView, Text, View } from "react-native";
+import { Link } from "expo-router";
+import { Pressable, ScrollView, Text, View } from "react-native";
 
-import { plantList } from "@/data/plants";
+import { usePlants } from "@/context/PlantsContext";
 
 import PlantCard from "../components/plantCard";
 import styles from "../styles/home";
 
 export default function HomeScreen() {
+  const { plants, loaded } = usePlants();
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -16,24 +19,28 @@ export default function HomeScreen() {
       <Text style={styles.sectionTitle}>My Plants</Text>
 
       <ScrollView style={styles.plantList}>
-        {plantList.map((plant) => (
-          <PlantCard
-            key={plant.id}
-            id={plant.id}
-            name={plant.name}
-            location={plant.location}
-            wateringFrequency={plant.wateringFrequency}
-            lastWatered={plant.lastWatered}
-          />
-        ))}
+        {!loaded ? (
+          <Text>Loading your plants...</Text>
+        ) : (
+          plants.map((plant) => (
+            <PlantCard
+              key={plant.id}
+              id={plant.id}
+              name={plant.name}
+              location={plant.location}
+              wateringFrequency={plant.wateringFrequency}
+              lastWatered={plant.lastWatered}
+            />
+          ))
+        )}
       </ScrollView>
 
       <View style={styles.addButton}>
-        <Button
-          title="+ Add a plant"
-          color="#39734D"
-          onPress={() => console.log("Add plant - TODO")}
-        />
+        <Link href="/add" asChild>
+          <Pressable accessibilityRole="button">
+            <Text style={styles.addButtonText}>+ Add a plant</Text>
+          </Pressable>
+        </Link>
       </View>
     </View>
   );

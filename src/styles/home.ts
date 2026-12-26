@@ -121,6 +121,14 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     overflow: "hidden", // Keeps button content within rounded corners
   },
+  addButtonText: {
+    padding: 14,
+    backgroundColor: "#39734D",
+    color: "#FFFFFF",
+    fontSize: 16,
+    fontWeight: "600",
+    textAlign: "center",
+  },
 });
 
 export default styles;

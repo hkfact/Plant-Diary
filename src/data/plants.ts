@@ -1,6 +1,6 @@
 import { Plant } from "@/types/types";
 
-export const plantList: Plant[] = [
+export const STARTER_PLANTS: Plant[] = [
   {
     id: 1,
     name: "Monstera",
@@ -23,16 +23,3 @@ export const plantList: Plant[] = [
     lastWatered: new Date(2026, 11, 10),
   },
 ];
-
-export function getPlantById(id: number | string | string[] | undefined) {
-  const plantId = Array.isArray(id) ? Number(id[0]) : Number(id);
-  return plantList.find((plant) => plant.id === plantId);
-}
-
-export function updatePlantLastWatered(id: number, lastWatered: Date): void {
-  const plant = plantList.find((item) => item.id === id);
-
-  if (plant) {
-    plant.lastWatered = lastWatered;
-  }
-}
